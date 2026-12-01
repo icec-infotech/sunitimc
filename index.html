@@ -1109,7 +1109,7 @@ img#wpstats{display:none}
 
       <div class="sunitimc-drugstore-intro">
           <h3>Medicine Stock &amp; Reduced Price Lists</h3>
-          <p>Reduced (MRP) Rate with GST is shown below. The complete stock list can still be viewed or downloaded.</p>
+          <p>Reduced (MRP) Rate with GST is shown below. The stock and price list is the live Excel file, so it shows the latest saved prices.</p>
         </div>
 
         <!-- Reduced (MRP) Rate with GST photo -->
@@ -1125,35 +1125,18 @@ img#wpstats{display:none}
           </a>
         </div>
 
-        <!-- File 2: Stock & Price List -->
         <div class="sunitimc-file-card">
           <div class="sunitimc-file-card-top">
             <div>
               <h4>📦 Complete Stock &amp; Price List</h4>
-              <p>Complete Drug Store inventory, batch, expiry &amp; MRP list</p>
+              <p>Live Excel file. Prices update when the workbook is saved.</p>
             </div>
           </div>
           <div class="sunitimc-btn-row">
-            <button type="button" id="btn-view-stock" class="sunitimc-btn view-btn" data-url="assets/Stock_pricelist.xlsx" onclick="window.sunitimcViewExcel(this.getAttribute('data-url'), 'Complete Stock &#038; Price List')">👁️ View Table Here</button>
-            <a id="btn-office-stock" class="sunitimc-btn outline-btn" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Ficec-infotech.github.io%2Fsunitimc%2Fassets%2FStock_pricelist.xlsx" target="_blank" rel="noopener">↗ Full Screen Excel</a>
-            <a id="btn-dl-stock" class="sunitimc-btn download-btn" href="assets/Stock_pricelist.xlsx" download>📥 Download (.xlsx)</a>
+            <a class="sunitimc-btn outline-btn" href="https://1drv.ms/x/c/ba42161ceea224c5/IQAqPReLBgToQJqA_C74RrlkAVqV6T3Z585vEp-8yIGZGrk?e=2NYjJf" target="_blank" rel="noopener">↗ Open in Excel</a>
           </div>
+          <iframe title="Live stock and price list" src="https://onedrive.live.com/:x:/g/personal/ba42161ceea224c5/IQAqPReLBgToQJqA_C74RrlkAVqV6T3Z585vEp-8yIGZGrk?action=embedview&amp;wdb=1" style="width:100%;height:720px;border:0;margin-top:14px;border-radius:10px;background:#fff;" loading="lazy"></iframe>
         </div>
-    </div>
-
-    <!-- Interactive In-Page Excel Table Viewer -->
-    <div id="sunitimc-excel-viewer" class="sunitimc-excel-viewer">
-      <div class="sunitimc-viewer-header">
-        <h4 id="sunitimc-viewer-title">Medicine Price List</h4>
-        <button type="button" class="sunitimc-btn" style="background: rgba(255,255,255,0.2); padding: 6px 12px; font-size: 0.85rem;" onclick="document.getElementById('sunitimc-excel-viewer').classList.remove('active')">✕ Close Viewer</button>
-      </div>
-      <div class="sunitimc-viewer-controls">
-        <input type="search" id="sunitimc-excel-search" class="sunitimc-search-input" placeholder="🔍 Search medicine name, company, or batch..." oninput="window.sunitimcFilterTable(this.value)" />
-        <span id="sunitimc-row-count" style="font-size: 0.88rem; font-weight: 600; color: #44403c;"></span>
-      </div>
-      <div id="sunitimc-table-container" class="sunitimc-table-container">
-        <p style="padding: 24px; text-align: center; color: #57534e;">Loading Excel sheet&#8230;</p>
-      </div>
     </div>
   </div>
 
@@ -1179,192 +1162,6 @@ img#wpstats{display:none}
   </div>
 </div>
 
-<script src="assets/xlsx.full.min-e7318b59.js"></script>
-<script>
-//<![CDATA[
-(function() {
-  function formatCell(val, colHeader) {
-    if (val === null || val === undefined || val === '') return '';
-    var h = String(colHeader || '').toLowerCase();
-    if (typeof val === 'number') {
-      if (h.indexOf('%') !== -1) {
-        return (val * 100).toFixed(1) + '%';
-      }
-      if (Math.abs(val - Math.round(val)) > 0.0001) {
-        return val.toFixed(2);
-      }
-      return String(val);
-    }
-    var num = Number(val);
-    if (!isNaN(num)) {
-      if (String(val).trim() !== '') {
-        if (String(val).indexOf('-') === -1) {
-          if (h.indexOf('%') !== -1) {
-            if (num <= 1) return (num * 100).toFixed(1) + '%';
-          }
-          if (String(val).indexOf('.') !== -1) {
-            return num.toFixed(2);
-          }
-        }
-      }
-    }
-    return String(val);
-  }
-
-  window.sunitimcViewExcel = async function(url, title) {
-    var viewer = document.getElementById('sunitimc-excel-viewer');
-    var titleEl = document.getElementById('sunitimc-viewer-title');
-    var container = document.getElementById('sunitimc-table-container');
-    var searchInput = document.getElementById('sunitimc-excel-search');
-    var countEl = document.getElementById('sunitimc-row-count');
-
-    viewer.classList.add('active');
-    titleEl.textContent = title;
-    searchInput.value = '';
-    countEl.textContent = '';
-    container.innerHTML = '<p style="padding: 28px; text-align: center; color: #c04f15; font-weight: 600;">⏳ Loading Excel file into formatted table...</p>';
-    viewer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-    try {
-      var res = await fetch(url);
-      var buf = await res.arrayBuffer();
-      var wb = window.XLSX.read(buf, { type: 'array' });
-      var sheet = wb.Sheets[wb.SheetNames[0]];
-      var rows = window.XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
-
-      var headerIdx = 0;
-      rows.slice(0, 10).forEach(function(r, idx) {
-        var rowStr = r.join(' ').toLowerCase();
-        if (rowStr.indexOf('product name') !== -1) {
-          headerIdx = idx;
-        }
-      });
-
-      var rawHeaders = rows[headerIdx] || [];
-      var keepCols = [];
-      rawHeaders.forEach(function(hVal, cIdx) {
-        var hName = String(hVal || '').replace(/\s+/g, ' ').trim();
-        if (hName) {
-          keepCols.push({ index: cIdx, name: hName });
-        }
-      });
-
-      var tableEl = document.createElement('table');
-      tableEl.className = 'sunitimc-excel-table';
-      tableEl.id = 'sunitimc-live-table';
-
-      var thead = document.createElement('thead');
-      var headTr = document.createElement('tr');
-      var thNum = document.createElement('th');
-      thNum.textContent = '#';
-      headTr.appendChild(thNum);
-
-      keepCols.forEach(function(col) {
-        var th = document.createElement('th');
-        th.textContent = col.name;
-        headTr.appendChild(th);
-      });
-      thead.appendChild(headTr);
-      tableEl.appendChild(thead);
-
-      var tbody = document.createElement('tbody');
-      var validRowCount = 0;
-
-      rows.slice(headerIdx + 1).forEach(function(row) {
-        if (!row || row.length === 0) return;
-        var prodVal = '';
-        keepCols.forEach(function(col) {
-          if (col.name.toLowerCase().indexOf('product') !== -1) {
-            prodVal = String(row[col.index] || '').trim();
-          }
-        });
-        if (!prodVal) return;
-
-        validRowCount++;
-        var tr = document.createElement('tr');
-        var tdNum = document.createElement('td');
-        tdNum.textContent = String(validRowCount);
-        tr.appendChild(tdNum);
-
-        keepCols.forEach(function(col) {
-          var td = document.createElement('td');
-          var cellVal = formatCell(row[col.index], col.name);
-          var lowerCol = col.name.toLowerCase();
-          if (lowerCol.indexOf('reduced') !== -1 || lowerCol.indexOf('product') !== -1 || lowerCol.indexOf('m.r.p') !== -1) {
-            td.style.fontWeight = '600';
-          }
-          td.textContent = String(cellVal);
-          tr.appendChild(td);
-        });
-        tbody.appendChild(tr);
-      });
-
-      tableEl.appendChild(tbody);
-      container.innerHTML = '';
-      container.appendChild(tableEl);
-      countEl.textContent = validRowCount + ' items';
-    } catch (err) {
-      container.innerHTML = '<p style="padding: 24px; color: #b91c1c;">Could not load preview. Please use the Full Screen Excel or Download button above.</p>';
-    }
-  };
-
-  window.sunitimcFilterTable = function(query) {
-    var table = document.getElementById('sunitimc-live-table');
-    if (!table) return;
-    var q = String(query || '').toLowerCase().trim();
-    var trs = Array.from(table.querySelectorAll('tbody tr'));
-    var shown = 0;
-    trs.forEach(function(tr) {
-      var text = tr.textContent.toLowerCase();
-      if (!q || text.indexOf(q) !== -1) {
-        tr.style.display = '';
-        shown++;
-      } else {
-        tr.style.display = 'none';
-      }
-    });
-    var countEl = document.getElementById('sunitimc-row-count');
-    if (countEl) countEl.textContent = shown + ' items';
-  };
-
-  (async function autoSyncLatestExcelFiles() {
-    try {
-      var apiUrl = ['/wp-json/wp/v2/media?per_page=30', 'orderby=date', 'order=desc'].join(String.fromCharCode(38));
-      var res = await fetch(apiUrl);
-      if (!res.ok) return;
-      var mediaList = await res.json();
-      if (!Array.isArray(mediaList)) return;
-
-      var latestStock = null;
-
-      mediaList.forEach(function(item) {
-        if (!item) return;
-        var url = item.source_url ? String(item.source_url) : '';
-        var title = (item.title ? (item.title.rendered || '') : '').toLowerCase();
-        var lowerUrl = url.toLowerCase();
-        var isExcel = lowerUrl.indexOf('.xlsx') !== -1 || lowerUrl.indexOf('.xls') !== -1;
-        if (!isExcel) return;
-
-        if (!latestStock) {
-          if (lowerUrl.indexOf('stock') !== -1 || title.indexOf('stock') !== -1) {
-            latestStock = url;
-          }
-        }
-      });
-
-      if (latestStock) {
-        var vs = document.getElementById('btn-view-stock');
-        var os = document.getElementById('btn-office-stock');
-        var ds = document.getElementById('btn-dl-stock');
-        if (vs) vs.setAttribute('data-url', latestStock);
-        if (os) os.href = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(latestStock);
-        if (ds) ds.href = latestStock;
-      }
-    } catch (e) {}
-  })();
-})();
-//]]&gt;
-</script>
 </div>
 </main>
 
