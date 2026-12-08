@@ -1113,10 +1113,10 @@ img#wpstats{display:none}
             <h3 style="margin:0 0 8px 0;color:#7c2d12;font-size:1.35rem;">Medicine Stock &amp; Reduced Price Lists</h3>
             <p style="margin:0 0 10px 0;color:#44403c;line-height:1.55;"><strong>What this QR code does:</strong> Scanning this QR code with your phone camera or Google Lens opens our <strong>live Medicine Stock &amp; Price List (Excel sheet)</strong> directly on your mobile—so you can instantly check medicine availability, M.R.P., and the clinic’s Reduced Rate with GST in real time.</p>
             <div class="sunitimc-btn-row" style="margin-top:12px;">
-              <a class="sunitimc-btn view-btn" href="https://1drv.ms/x/c/ba42161ceea224c5/IQAqPReLBgToQJqA_C74RrlkAVqV6T3Z585vEp-8yIGZGrk?e=2NYjJf" target="_blank" rel="noopener">↗ Open Live Stock &amp; Price Sheet</a>
+              <a class="sunitimc-btn view-btn" href="https://script.google.com/macros/s/AKfycbxQ9h8syJFn0KRRHrM9s5VpBl0TZqdcN9ZqnhPMquMUKTFb_v4yNdk_VGkGDRg9kpWR/exec" target="_blank" rel="noopener">↗ Open Live Stock &amp; Price Sheet</a>
             </div>
           </div>
-          <a href="https://1drv.ms/x/c/ba42161ceea224c5/IQAqPReLBgToQJqA_C74RrlkAVqV6T3Z585vEp-8yIGZGrk?e=2NYjJf" target="_blank" rel="noopener" title="Scan to open Live Medicine Stock &amp; Price List" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 16px;background:#fdf6f2;border:2px dashed #c04f15;border-radius:14px;text-decoration:none !important;color:#7c2d12 !important;margin:0 auto;">
+          <a href="https://script.google.com/macros/s/AKfycbxQ9h8syJFn0KRRHrM9s5VpBl0TZqdcN9ZqnhPMquMUKTFb_v4yNdk_VGkGDRg9kpWR/exec" target="_blank" rel="noopener" title="Scan to open Live Medicine Stock &amp; Price List" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 16px;background:#fdf6f2;border:2px dashed #c04f15;border-radius:14px;text-decoration:none !important;color:#7c2d12 !important;margin:0 auto;">
             <img src="assets/stock-price-list-qr.png" alt="QR Code to check live medicine stock and price list" style="width:170px;height:170px;display:block;border-radius:8px;background:#ffffff;padding:6px;border:1px solid #f3d1bf;" />
             <span style="font-size:0.86rem;font-weight:800;color:#c04f15;text-align:center;">📱 Scan to Check Stock &amp; Prices</span>
             <span style="font-size:0.75rem;color:#57534e;text-align:center;">Opens Live Excel Sheet on Mobile</span>
@@ -1144,10 +1144,29 @@ img#wpstats{display:none}
               <p>Real-time Drug Store inventory, batch, expiry &amp; reduced M.R.P. list. Updates automatically when saved.</p>
             </div>
             <div class="sunitimc-btn-row">
-              <a class="sunitimc-btn outline-btn" href="https://1drv.ms/x/c/ba42161ceea224c5/IQAqPReLBgToQJqA_C74RrlkAVqV6T3Z585vEp-8yIGZGrk?e=2NYjJf" target="_blank" rel="noopener">↗ Open in Full Screen Excel</a>
+              <a class="sunitimc-btn outline-btn" href="https://script.google.com/macros/s/AKfycbxQ9h8syJFn0KRRHrM9s5VpBl0TZqdcN9ZqnhPMquMUKTFb_v4yNdk_VGkGDRg9kpWR/exec" target="_blank" rel="noopener">↗ Open in Full Screen Excel</a>
             </div>
           </div>
-          <iframe title="Live stock and price list" src="https://onedrive.live.com/:x:/g/personal/ba42161ceea224c5/IQAqPReLBgToQJqA_C74RrlkAVqV6T3Z585vEp-8yIGZGrk?action=embedview&amp;wdb=1" style="width:100%;height:720px;border:0;margin-top:14px;border-radius:10px;background:#fff;" loading="lazy"></iframe>
+          <iframe id="sunitimc-live-stock-iframe" title="Live stock and price list" src="https://drive.google.com/file/d/1-zy_2v-gBkXvHKwDXbLdc_mC3uE4u3_H/preview" style="width:100%;height:720px;border:0;margin-top:14px;border-radius:10px;background:#fff;" loading="lazy"></iframe>
+          <script>
+          //<![CDATA[
+          (function () {
+            var routerUrl = "https://script.google.com/macros/s/AKfycbxQ9h8syJFn0KRRHrM9s5VpBl0TZqdcN9ZqnhPMquMUKTFb_v4yNdk_VGkGDRg9kpWR/exec?mode=json";
+            fetch(routerUrl).then(function (r) { return r.json(); }).then(function (d) {
+              if (!d) return;
+              if (!d.ok) return;
+              var frame = document.getElementById("sunitimc-live-stock-iframe");
+              if (frame) {
+                if (d.previewUrl) {
+                  if (frame.getAttribute("src") !== d.previewUrl) {
+                    frame.setAttribute("src", d.previewUrl);
+                  }
+                }
+              }
+            }).catch(function () {});
+          })();
+          //]]>
+          </script>
         </div>
     </div>
   </div>
